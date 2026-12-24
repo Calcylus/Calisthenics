@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Calisthenics Mass Builder</title>
+<style>
+:root{--bg:#0b1220;--panel:#131f32;--panel2:#192941;--text:#eef4ff;--muted:#a9b8cc;--accent:#69db9b;--accent2:#b8f2cf;--line:#2b3d56;--orange:#ffc477}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#0b1220,#101c2e 60%,#102a2b);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:28px 18px 22px;max-width:1050px;margin:auto}h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:8px 0 12px}h2{font-size:1.35rem;margin:0 0 12px}h3{font-size:1.03rem;margin:0 0 8px}.eyebrow{color:var(--accent);font-weight:800;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem}.sub{color:var(--muted);max-width:720px;margin:0}.wrap{max-width:1050px;margin:auto;padding:0 18px 50px}.tabs{display:flex;gap:8px;overflow:auto;padding:8px 0 16px;position:sticky;top:0;background:#0b1220ed;z-index:5}.tab,button{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.tab.active,button.primary{background:var(--accent);color:#082014;border-color:var(--accent)}button:focus,input:focus{outline:2px solid var(--accent);outline-offset:2px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(160deg,var(--panel),#101a2a);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#ffffff0a;border:1px solid var(--line);border-radius:14px;padding:12px}.stat strong{display:block;font-size:1.4rem;color:var(--accent2)}.muted{color:var(--muted)}.tag{display:inline-block;color:#082014;background:var(--accent);font-size:.75rem;font-weight:800;border-radius:999px;padding:3px 9px}.day{display:flex;justify-content:space-between;align-items:center;gap:10px}.exercise{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise small{display:block;color:var(--muted)}.sets{color:var(--accent2);font-weight:800;white-space:nowrap}.checkline{display:flex;gap:10px;align-items:flex-start;margin:9px 0}.checkline input{accent-color:var(--accent);width:18px;height:18px;margin-top:3px}.progress{height:10px;border-radius:20px;background:#26374c;overflow:hidden}.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}.meal{display:grid;grid-template-columns:105px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.meal:last-child{border:0}.meal b{color:var(--accent2)}.pill{font-size:.8rem;border:1px solid var(--line);border-radius:999px;padding:4px 9px;color:var(--muted)}input[type=number],input[type=text],select{background:#0b1524;border:1px solid var(--line);border-radius:10px;padding:11px;color:var(--text);width:100%;font:inherit}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}.notice{border-left:3px solid var(--orange);padding:10px 13px;background:#ffc47712;color:#f7dfbd;border-radius:8px}.hidden{display:none!important}.weekgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.week{background:var(--panel2);padding:12px;border-radius:12px;border:1px solid var(--line)}.week.current{border-color:var(--accent)}footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:650px){.grid,.formrow{grid-template-columns:1fr}.hero-stats{grid-template-columns:repeat(3,1fr)}.weekgrid{grid-template-columns:repeat(2,1fr)}.meal{grid-template-columns:85px 1fr}.tabs{margin:0 -18px;padding-left:18px}.stat strong{font-size:1.15rem}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">Your personal training dashboard</div>
+ <h1>Calisthenics<br><span style="color:var(--accent)">Mass Builder</span></h1>
+ <p class="sub">A beginner-friendly 12-week plan for building strength and muscle with bodyweight training, simple food choices and steady progression. Your weight and target weight are optional.</p>
+ <div class="hero-stats">
+  <div class="stat"><strong>12 weeks</strong><span class="muted">Training plan</span></div>
+  <div class="stat"><strong>4 days</strong><span class="muted">Per week</span></div>
+  <div class="stat"><strong>35–50 min</strong><span class="muted">Per session</span></div>
+ </div>
+</header>
+<main class="wrap">
+ <nav class="tabs" aria-label="Sections">
+  <button class="tab active" data-tab="plan">Workout plan</button>
+  <button class="tab" data-tab="progress">Progress</button>
+  <button class="tab" data-tab="food">Food & budget</button>
+  <button class="tab" data-tab="guide">How to use</button>
+ </nav>
+
+ <section id="plan">
+  <div class="card">
+   <div class="day"><h2>This week's schedule</h2><span class="tag">Beginner</span></div>
+   <div class="grid">
+    <div><b>Monday</b><div class="muted">Push: chest, shoulders, triceps</div></div>
+    <div><b>Tuesday</b><div class="muted">Legs & core</div></div>
+    <div><b>Wednesday</b><div class="muted">Rest / easy walk</div></div>
+    <div><b>Thursday</b><div class="muted">Pull: back & biceps</div></div>
+    <div><b>Friday</b><div class="muted">Full-body calisthenics</div></div>
+    <div><b>Weekend</b><div class="muted">Recovery / light walking</div></div>
+   </div>
+  </div>
+  <div class="card">
+   <div class="day"><h2 id="weekTitle">Week 1 · Foundation</h2><span class="pill" id="phaseTag">Weeks 1–4</span></div>
+   <p class="muted" id="phaseText">Learn good technique and leave 2–3 good reps in reserve. Do not train to failure.</p>
+   <label for="weekSelect" class="muted">Choose your training week</label>
+   <select id="weekSelect">
+    <option value="1">Week 1</option><option value="2">Week 2</option><option value="3">Week 3</option><option value="4">Week 4</option>
+    <option value="5">Week 5</option><option value="6">Week 6</option><option value="7">Week 7</option><option value="8">Week 8</option>
+    <option value="9">Week 9</option><option value="10">Week 10</option><option value="11">Week 11</option><option value="12">Week 12</option>
+   </select>
+  </div>
+  <div id="workouts"></div>
+  <div class="card">
+   <h2>Workout safety & form</h2>
+   <ul class="muted">
+    <li>Warm up for 5–8 minutes: brisk marching, arm circles, hip hinges and easy squats.</li>
+    <li>Rest 60–120 seconds between sets; take longer if you need it.</li>
+    <li>Stop if you feel sharp pain, dizziness or unusual shortness of breath.</li>
+    <li>Use a stable, secure surface for incline push-ups. Skip any movement you cannot do safely.</li>
+    <li>Back training matters: use a proper pull-up bar or gym row/pulldown when available. Never row under an unstable table.</li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="progress" class="hidden">
+  <div class="card">
+   <h2>Weekly consistency</h2><p class="muted">Tick off each training day when completed. Your progress saves in this browser on this device.</p>
+   <div class="day"><b id="doneCount">0 of 4 sessions completed</b><span class="pill" id="donePct">0%</span></div>
+   <div class="progress" style="margin:12px 0 16px"><span id="weekBar"></span></div>
+   <div id="sessionChecks"></div>
+   <div class="btnrow"><button class="primary" id="resetWeek">Reset this week's checkmarks</button></div>
+  </div>
+  <div class="card">
+   <h2>Strength & bodyweight log</h2>
+   <p class="muted">You do not need to know your weight or set a goal today. Add it later if you get access to a scale. Track push-ups now.</p>
+   <div class="formrow">
+    <label>Current clean push-ups
+     <input id="pushLog" type="number" min="0" max="100" placeholder="e.g. 8">
+    </label>
+    <label>Bodyweight (kg) · optional
+     <input id="weightLog" type="number" min="20" max="300" step="0.1" placeholder="Leave blank for now">
+    </label>
+   </div>
+   <div class="btnrow"><button class="primary" id="saveLog">Save check-in</button></div>
+   <p id="saveMsg" class="muted" role="status"></p>
+   <div id="logHistory" class="muted"></div>
+  </div>
+  <div class="card">
+   <h2>12-week roadmap</h2>
+   <div class="weekgrid">
+    <div class="week"><b>1–4</b><p class="muted">Foundation: technique, control, consistency.</p></div>
+    <div class="week"><b>5–8</b><p class="muted">Strength: add reps and harder variations gradually.</p></div>
+    <div class="week"><b>9–10</b><p class="muted">Progress: slower reps, safe backpack resistance.</p></div>
+    <div class="week"><b>11–12</b><p class="muted">Consolidate: compare strength and technique.</p></div>
+   </div>
+   <p class="notice">Progress only when you can complete all sets with good form. If a target is too hard, use an easier variation or fewer reps.</p>
+  </div>
+ </section>
+
+ <section id="food" class="hidden">
+  <div class="card">
+   <h2>Affordable mass-gain food</h2>
+   <p class="muted">Your extra-food budget is below NLe 50/day. Treat this as a ceiling, not a requirement to spend every day. Prices vary by market, season and portion size.</p>
+   <div class="hero-stats">
+    <div class="stat"><strong>NLe 50</strong><span class="muted">Daily upper limit</span></div>
+    <div class="stat"><strong>NLe 350</strong><span class="muted">Weekly upper limit</span></div>
+    <div class="stat"><strong>Optional</strong><span class="muted">Supplements</span></div>
+   </div>
+   <p class="notice" style="margin-top:15px">The aim is to improve your usual meals, not replace them. If you do not know your weight, don't guess a calorie or protein target. First establish regular meals and track your strength.</p>
+  </div>
+  <div class="card">
+   <h2>Simple daily meal pattern</h2>
+   <div class="meal"><b>Breakfast</b><div>Usual breakfast + an egg or a small handful of groundnuts. Add a banana when available.</div></div>
+   <div class="meal"><b>Lunch</b><div>Rice with beans/cowpeas and vegetables or cassava leaves. Add fish, egg or chicken when affordable.</div></div>
+   <div class="meal"><b>Snack</b><div>Groundnuts, banana, bread or leftover beans. Choose what fits the budget.</div></div>
+   <div class="meal"><b>Dinner</b><div>Rice, cassava or sweet potato with beans, fish or eggs and vegetables.</div></div>
+  </div>
+  <div class="card">
+   <h2>Best budget priorities</h2>
+   <ol class="muted">
+    <li><b>Beans and cowpeas:</b> useful plant protein; buy dry in bulk if practical.</li>
+    <li><b>Groundnuts:</b> energy-dense and easy to add to meals; portions can be small.</li>
+    <li><b>Eggs:</b> convenient protein when the price works.</li>
+    <li><b>Fish:</b> include when affordable; smaller portions still help.</li>
+    <li><b>Rice, cassava and sweet potato:</b> fuel training and help meet energy needs.</li>
+   </ol>
+   <p class="muted">Try to include a protein food in each main meal. Drink water and eat fruit/vegetables when available. No mass-gainer supplement is needed.</p>
+  </div>
+ </section>
+
+ <section id="guide" class="hidden">
+  <div class="card">
+   <h2>How to use your system</h2>
+   <ol class="muted">
+    <li>Open Workout plan and choose the current week.</li>
+    <li>Complete the four sessions, resting between sets.</li>
+    <li>Open Progress and tick off sessions you finish.</li>
+    <li>Record your best clean push-up count. Add bodyweight only when you know it.</li>
+    <li>Repeat the plan consistently and move up only when the current level feels controlled.</li>
+   </ol>
+  </div>
+  <div class="card">
+   <h2>Exercise alternatives</h2>
+   <p><b>Push-ups too difficult?</b> Use hands-elevated incline push-ups against a secure counter or wall.</p>
+   <p><b>Push-ups too easy?</b> Slow the lowering phase to 3 seconds, then progress to feet-elevated or harder variations when ready.</p>
+   <p><b>No pull-up bar?</b> Do prone Y-T-W raises, reverse snow angels and backpack rows. A proper pull-up bar or gym access will help develop your back more effectively.</p>
+   <p><b>Can't do leg raises?</b> Bend your knees and perform reverse crunches.</p>
+  </div>
+  <div class="card">
+   <h2>Recovery basics</h2>
+   <ul class="muted"><li>Sleep around 7–9 hours.</li><li>Keep at least one rest day between demanding sessions.</li><li>Muscle soreness can happen; sharp or worsening pain is a reason to stop and reassess.</li><li>Be patient: 12 weeks is a starting block, not a guaranteed transformation.</li></ul>
+  </div>
+ </section>
+ <footer>Made for your starting point: beginner · 6–10 push-ups · no equipment · home + occasional gym access.<br>Progress saves locally in this browser. It is not synced across devices.</footer>
+</main>
+<script>
+const plans = [
+ {day:"Monday · Push strength",focus:"Chest, shoulders and triceps",items:[["Push-ups","3 sets","6–10 reps; use incline push-ups if needed"],["Incline push-ups","2 sets","10–12 reps"],["Pike push-ups","2 sets","5–8 reps; shorten range if needed"],["Close-grip push-ups","2 sets","5–8 reps; use knees or incline if needed"],["Plank","2 sets","20–30 seconds"]]},
+ {day:"Tuesday · Legs & core",focus:"Leg strength and trunk control",items:[["Bodyweight squats","3 sets","12–15 reps"],["Reverse lunges","3 sets","8–10 each leg"],["Glute bridges","3 sets","12–15 reps"],["Calf raises","3 sets","15–20 reps"],["Lying leg raises","2 sets","8–10 reps; bend knees if needed"],["Side plank","2 sets","15–20 seconds each side"]]},
+ {day:"Thursday · Pull & back",focus:"Back and biceps — pulling strength needs equipment for best results",items:[["Backpack bent-over rows","3 sets","10–12 reps; secure backpack, controlled movement"],["Reverse snow angels","3 sets","10–12 reps"],["Prone Y-T-W raises","2 sets","6–8 each position"],["Superman hold","2 sets","15–20 seconds"],["Self-resisted biceps curls","2 sets","10 each arm"]]},
+ {day:"Friday · Full-body athletic",focus:"Coordination, conditioning and whole-body strength",items:[["Push-ups","3 sets","6–10 reps"],["Bodyweight squats","3 sets","12–15 reps"],["Mountain climbers","2 sets","20 total"],["Bear crawl","2 sets","15–20 seconds"],["Hollow-body hold","2 sets","15–20 seconds; tuck knees if needed"]]}
+];
+const weekSelect=document.getElementById('weekSelect');
+function renderWeek(){
+ const w=+weekSelect.value, phase=w<=4?1:w<=8?2:3;
+ document.getElementById('weekTitle').textContent=`Week ${w} · ${phase===1?'Foundation':phase===2?'Strength':'Progression'}`;
+ document.getElementById('phaseTag').textContent=phase===1?'Weeks 1–4':phase===2?'Weeks 5–8':'Weeks 9–12';
+ document.getElementById('phaseText').textContent=phase===1?'Learn good technique and leave 2–3 good reps in reserve. Do not train to failure.':phase===2?'Add 1–2 reps per set where you can keep clean form. Add a set only to one or two exercises if recovery is good.':'Use harder variations or a securely loaded backpack only when the current version is controlled. Keep reps smooth; no rushing.';
+ const target=phase===1?1:phase===2?2:3;
+ const host=document.getElementById('workouts');host.innerHTML='';
+ plans.forEach((p,i)=>{
+  const card=document.createElement('div');card.className='card';
+  let rows=p.items.map(it=>`<div class="exercise"><div><b>${it[0]}</b><small>${it[2]}</small></div><span class="sets">${it[1]}</span></div>`).join('');
+  card.innerHTML=`<h2>${p.day}</h2><p class="muted">${p.focus}</p>${rows}<p class="muted" style="font-size:.85rem">Rest 60–120 seconds between sets. Stop each set with about 2–3 good reps left.</p>`;
+  host.appendChild(card);
+ });
+}
+weekSelect.addEventListener('change',renderWeek);renderWeek();
+document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b===btn));
+ ['plan','progress','food','guide'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==btn.dataset.tab));
+}));
+const KEY='calisthenicsMassBuilderV1';
+function getData(){try{return JSON.parse(localStorage.getItem(KEY))||{checks:{},logs:[]}}catch(e){return {checks:{},logs:[]}}}
+function saveData(d){localStorage.setItem(KEY,JSON.stringify(d))}
+function weekKey(){return 'week-'+weekSelect.value}
+function renderChecks(){
+ const d=getData(),key=weekKey(),checks=d.checks[key]||[];
+ const host=document.getElementById('sessionChecks');host.innerHTML='';
+ ['Monday · Push','Tuesday · Legs & core','Thursday · Pull & back','Friday · Full body'].forEach((name,i)=>{
+  const label=document.createElement('label');label.className='checkline';
+  const input=document.createElement('input');input.type='checkbox';input.checked=checks.includes(i);
+  input.addEventListener('change',()=>{const data=getData();const arr=data.checks[key]||[];data.checks[key]=input.checked?[...arr,i]:arr.filter(x=>x!==i);saveData(data);renderChecks()});
+  const span=document.createElement('span');span.textContent=name;label.append(input,span);host.appendChild(label);
+ });
+ const count=checks.length;document.getElementById('doneCount').textContent=`${count} of 4 sessions completed`;
+ document.getElementById('donePct').textContent=`${Math.round(count/4*100)}%`;
+ document.getElementById('weekBar').style.width=`${count/4*100}%`;
+}
+document.getElementById('resetWeek').addEventListener('click',()=>{const d=getData();delete d.checks[weekKey()];saveData(d);renderChecks()});
+weekSelect.addEventListener('change',renderChecks);renderChecks();
+function renderLogs(){
+ const logs=getData().logs;const host=document.getElementById('logHistory');
+ host.innerHTML=logs.length?'<b>Recent check-ins</b><br>'+logs.slice(-5).reverse().map(x=>`${x.date}: ${x.pushups} clean push-ups${x.weight?` · ${x.weight} kg`:''}`).join('<br>'):'No check-ins saved yet.';
+}
+document.getElementById('saveLog').addEventListener('click',()=>{
+ const p=document.getElementById('pushLog').value,w=document.getElementById('weightLog').value;
+ if(p===''&&w===''){document.getElementById('saveMsg').textContent='Enter your push-up count or a weight measurement first.';return}
+ const d=getData();d.logs.push({date:new Date().toLocaleDateString(),pushups:p||'—',weight:w||''});saveData(d);
+ document.getElementById('saveMsg').textContent='Check-in saved on this device.';renderLogs();
+});
+renderLogs();
+</script>
+</body>
+</html>
