@@ -1,66 +1,57 @@
-# Calisthenics Mass Builder 2.1
+# Calisthenics Mass Builder 2.0
 
-A responsive React + Vite rebuild of the original Calisthenics Mass Builder. The original beginner programme, exercise definitions, food budget, meal guidance, safety notes, exercise alternatives and 12-week roadmap are retained and reorganised into a dark glass interface.
+A responsive, offline-capable React + Vite + Three.js fitness web application built directly around your preserved original **Calisthenics Mass Builder** 12-week beginner programme.
 
-## Included in this delivery
+## Preserved Original Content
 
-- All 21 original exercise entries across the four strength sessions.
-- Original four strength days: Monday push, Tuesday legs/core, Thursday pull/back and Friday full body.
-- Original 12-week structure and phase-based progression rules.
-- Optional Wednesday sprint-conditioning session; Saturday active recovery and Sunday full rest.
-- Dark glassmorphism responsive interface and mobile navigation.
-- Exercise library, exercise studio, form cues and per-exercise rest timer.
-- Three.js / React Three Fiber viewer. It loads an exercise-specific GLB if one is supplied; otherwise it displays an animated procedural 3D mannequin. The procedural mannequin is a visual demonstration fallback, not a clinical form-correction tool.
-- Optional local MP4 video mode when a matching exercise video is supplied.
-- Guided workout mode with set completion and rest countdown.
-- Progress dashboard, push-up check-in history and chart.
-- Original food budget (NLe 50/day ceiling, NLe 350/week ceiling), meal pattern and budget priorities.
-- Original workout safety guidance, exercise alternatives, recovery guidance and How to Use instructions.
-- Local progress storage, JSON backup/restore and migration from `calisthenicsMassBuilderV1`.
-- PWA manifest and service worker for installability and a basic offline app shell when deployed over HTTPS.
-- `preview.html`: a standalone clickable design preview that can be opened without installing React dependencies.
+- All **4 original strength sessions** (21 total exercise entries):
+  - **Monday**: Push strength (chest, shoulders and triceps)
+  - **Tuesday**: Legs & core
+  - **Thursday**: Pull & back
+  - **Friday**: Full-body athletic
+- **Optional Wednesday Sprint Conditioning** (never replaces any of the four strength days), Saturday active recovery and Sunday full rest.
+- Full **12-week roadmap**: Foundation (Weeks 1–4), Strength (Weeks 5–8), Progression (Weeks 9–10) and Consolidate (Weeks 11–12).
+- Original Sierra Leone-friendly nutrition guide (**NLe 50/day** and **NLe 350/week** extra-food ceilings, Breakfast/Lunch/Snack/Dinner pattern and budget priorities).
+- Original exercise alternatives, safety checklist, recovery guidance, optional bodyweight tracking and How-to-Use instructions.
 
-## Run the React app
+## Key Upgrades in 2.0
 
-Requires Node.js 18 or newer.
+- **Dark Glassmorphism Design**: Desktop sidebar + responsive mobile bottom navigation bar and More sheet.
+- **Interactive 3D Exercise Studio (Three.js + React Three Fiber)**: Articulated anatomical mannequin with muscle-group highlighting, play/pause, speed controls (`0.5×`, `1×`, `1.5×`), restart, smooth camera angles (`3/4`, `Front`, `Side`, `Top`), and automatic hybrid loading for custom `.glb` models.
+- **Exercise-Specific 12-Week Progression Engine**: Selecting Weeks 1–12 genuinely updates reps, durations, tempos, rest periods and mastery-gated harder variations.
+- **Persistent 3-Mode Smart Timer**: Timestamp-accurate **Exercise**, **Rest** and **Sprint Interval** timers with Web Audio chimes and optional mobile vibration that continue accurately across navigation and screen backgrounding.
+- **Guided Workout Mode**: Live elapsed clock, optional rep logging, hold timers, rest countdown, accidental-exit protection and session summary.
+- **Progress Analytics (Recharts)**: Real check-in progression charts (push-ups, squats, plank duration, optional bodyweight), 12-week completion bar chart and full session history.
+- **Offline Storage & Safe Legacy Migration**: Structured records saved in **IndexedDB** (`calisthenicsMassBuilderDB`) with lightweight preferences in `localStorage`. Existing `calisthenicsMassBuilderV1` and `calisthenicsMassBuilderV2` records are automatically migrated and verified without deleting original keys. Full JSON backup export and restore included.
+- **Installable PWA**: Configured with `vite-plugin-pwa`, Workbox offline shell caching, compliant `any` and `maskable` PNG icons, `apple-touch-icon.png`, in-app install button and offline banner.
+
+## Asset Management (Optional Custom 3D Models & Videos)
+
+The app works completely offline out of the box using the built-in articulated 3D guide and inline vector diagrams. You can optionally drop custom exercise-specific assets into:
+
+- `public/models/<asset>.glb` (e.g. `public/models/push-up.glb`, `public/models/squat.glb`)
+- `public/videos/exercises/<asset>.mp4` (e.g. `public/videos/exercises/push-up.mp4`)
+
+The Exercise Studio detects valid assets automatically and falls back honestly whenever a custom file is absent.
+
+## Development & Build
+
+Requires Node.js 18+.
 
 ```bash
 npm install
 npm run dev
 ```
 
-Create and test a production build:
+Build and preview production bundle:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Add exercise-specific 3D models and videos
+## Install on Android (Chrome)
 
-The project supports local animated GLB files in `public/models/`, named using the asset identifiers in `src/data/plans.js`, for example:
-
-- `push-up.glb`
-- `squat.glb`
-- `plank.glb`
-- `reverse-lunge.glb`
-- `backpack-row.glb`
-
-Add matching MP4 videos in `public/videos/exercises/`, for example `push-up.mp4`. The Exercise Studio switches between the 3D viewer and the local video when available. No exercise-specific GLB or MP4 collection is bundled in this delivery; the animated procedural mannequin is the built-in fallback.
-
-## Install on Android
-
-1. Deploy the production build to an HTTPS host such as Netlify or Vercel.
-2. Open the deployed website in Chrome on Android.
-3. Use Chrome's menu and choose **Install app** or **Add to Home screen** (the wording varies by Chrome version).
-4. Launch it from the new home-screen icon.
-
-The PWA shell can cache the app shell and same-origin assets after they have been visited. Remote food/exercise photography and any remote media still require a connection unless copied into the project locally.
-
-## Data storage
-
-New records are stored in browser localStorage under `calisthenicsMassBuilderV2`. The first load attempts to migrate checkmarks and check-ins from `calisthenicsMassBuilderV1`. Use Settings → Export backup before clearing browser data or moving to another device. Browser storage is device/browser-specific and does not automatically sync between devices.
-
-## Training note
-
-Wednesday sprint conditioning is optional and is not counted toward the four primary strength sessions. Since it follows the leg day, skip it or replace it with easy walking when sore, injured, unusually fatigued or insufficiently recovered. Stop for sharp pain, dizziness or unusual shortness of breath.
+1. Open the deployed HTTPS URL in Chrome on Android.
+2. Tap **Install app** in the sidebar, header or Settings (or use Chrome menu → **Add to Home screen**).
+3. Launch full-screen offline from your home screen.

@@ -1,10 +1,21 @@
 import React from 'react';
-import {createRoot} from 'react-dom/client';
+import { createRoot } from 'react-dom/client';
+import { registerSW } from 'virtual:pwa-register';
 import App from './App.jsx';
-import './styles.css';
+import './styles/app.css';
 
-createRoot(document.getElementById('root')).render(<React.StrictMode><App/></React.StrictMode>);
-
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(error=>console.warn('Offline support could not be registered',error)));
+// Register Workbox PWA service worker for offline shell and asset caching
+if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
+  registerSW({
+    immediate: true,
+    onOfflineReady() {
+      console.info('Calisthenics Mass Builder is ready for offline use.');
+    },
+  });
 }
+
+createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);
